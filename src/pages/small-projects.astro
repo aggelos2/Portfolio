@@ -1,0 +1,40 @@
+---
+import Project from '../layouts/Project.astro';
+import Shot from '../components/Shot.astro';
+import conversation from '../assets/images/small-conversation-list.png';
+import upgrade from '../assets/images/small-upgrade.png';
+import expired from '../assets/images/small-expired.png';
+---
+<Project>
+  <div class="project-intro">
+    <h1>Smaller projects</h1>
+    <p>Three focused pieces of product work at Moveo, each solving one clear problem: a conversation list that shows more at a glance, an upgrade prompt that meets you at the limit, and a way out for users whose plan has expired.</p>
+  </div>
+
+  <section class="step" id="conversation" style="--text-width:56%">
+    <div class="step-text">
+      <h2 class="step-title">A conversation list that shows more at a glance</h2>
+      <p>The old list made you open a conversation to learn the basics. In the redesign each row surfaces what you need up front, and hovering reveals the channel it came in on and who it's assigned to, so you can triage without clicking in.</p>
+    </div>
+    <Shot src={conversation} alt="The old and redesigned conversation lists side by side" eager />
+  </section>
+
+  <section class="step" id="upgrade" style="--text-width:56%">
+    <div class="step-text">
+      <h2 class="step-title">An upgrade prompt that meets you at the limit</h2>
+      <p>Instead of a generic pricing page, the popup appears the moment you hit a cap, names the exact limit you reached, and marks your current plan, so the next step is framed against what you already have.</p>
+    </div>
+    <Shot src={upgrade} alt="Upgrade popup shown when a plan limit is reached" />
+  </section>
+
+  <section class="step" id="expired" style="--title-width:72%">
+    <div class="step-text">
+      <h2 class="step-title">A way out when the plan has expired</h2>
+      <div class="columns">
+        <p>When a plan expires, a non-admin user is stuck and can't fix it. Rather than leave them at a dead end, a popover hands them a one-click, pre-filled email to their administrator that they can edit before sending.</p>
+        <p>I weighed two simpler options first: a fixed block of text to copy and send through any channel, which put all the work back on the user with no guarantee it reached the right person; and a plain Notify button with no editable message, which was the lowest effort but too rigid to add any context. The editable pre-filled email lands in between, as quick as the button and as flexible as the copy-and-paste, and it goes straight to the person who can renew the plan.</p>
+      </div>
+    </div>
+    <Shot src={expired} alt="Popover with a pre-filled email to the administrator after a plan expires" />
+  </section>
+</Project>

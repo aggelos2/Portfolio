@@ -1,0 +1,252 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ArrowUp from '../components/ArrowUp.astro';
+import portrait from '../assets/images/portrait.png';
+import { contact, intro, jobs, skills, workColumns } from '../data/home';
+---
+<Base>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#intro" class="active">About</a>
+    <a href="#work">Work</a>
+  </nav>
+  <main>
+    <section class="pane left" data-pane>
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <div class="left-content">
+        <div id="intro">
+          <div class="who">
+            <Image class="portrait" src={portrait} alt="Portrait of Aggelos Platikostas" width={168} height={168} loading="eager" />
+            <div>
+              <h1>AGGELOS PLATIKOSTAS</h1>
+              <p>PRODUCT DESIGNER</p>
+            </div>
+          </div>
+          <p class="lead">{intro}</p>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
+
+        <div class="block">
+          <h2>Professional Competencies &amp; Industry Tools</h2>
+          <dl>
+            {skills.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+          </dl>
+        </div>
+
+        <div class="block" data-reveal>
+          <h2>Experience.</h2>
+          <div class="jobs">
+            {jobs.map((job) => (
+              <article>
+                <div class="job-title">
+                  <h3>{job.role}</h3><i></i><span>{job.company}</span><i></i><span>{job.dates}</span>
+                </div>
+                <p>{job.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <footer class="block" id="contact" data-reveal>
+          <h2>Reach out.</h2>
+          <div class="links">
+            {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+            <a href={`tel:${contact.phone.replaceAll(' ', '')}`}>{contact.phone}</a>
+            <a class="social" href={contact.linkedin}>LinkedIn</a>
+          </div>
+          <div class="bottom wide-only">
+            <span>© 2026 All rights reserved</span><hr />
+            <a class="to-top" href="#intro" aria-label="Back to top"><ArrowUp /></a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <section class="pane right" data-pane>
+      <div class="progress" aria-hidden="true"><i></i></div>
+      <div class="right-content" id="work">
+        <div class="grid">
+          {workColumns.map((column) => (
+            <div class="column">
+              {column.map((item, i) => (
+                <a class="card" href={item.href} style={`order:${item.order}`}>
+                  <Image
+                    src={item.image}
+                    alt=""
+                    widths={[item.image.width / 2, item.image.width]}
+                    sizes="(min-width: 1200px) 33vw, (min-width: 810px) 58vw, 90vw"
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    quality={90}
+                  />
+                  <span class="label">
+                    <span>{item.title}</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7" /></svg>
+                  </span>
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+        <a class="to-top wide-only" href="#work" aria-label="Back to the first project"><ArrowUp /></a>
+      </div>
+    </section>
+  </main>
+  <div class="bottom phone-only">
+    <span>© 2026 All rights reserved</span>
+    <a class="to-top" href="#intro" aria-label="Back to top"><ArrowUp /></a>
+  </div>
+</Base>
+
+<script>
+  const wide = matchMedia('(min-width: 810px)');
+
+  // Progress line at the top of each column.
+  document.querySelectorAll<HTMLElement>('[data-pane]').forEach((pane) => {
+    const bar = pane.querySelector<HTMLElement>('.progress i')!;
+    pane.addEventListener('scroll', () => {
+      const max = pane.scrollHeight - pane.clientHeight;
+      bar.style.width = `${max > 0 ? (pane.scrollTop / max) * 100 : 0}%`;
+    }, { passive: true });
+  });
+
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      reveal.unobserve(entry.target);
+    });
+  });
+  document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
+
+  // About / Work switch on phones.
+  const [about, workTab] = document.querySelectorAll('.tabs a');
+  const work = document.getElementById('work')!;
+  const setTab = () => {
+    if (wide.matches) return;
+    const onWork = work.getBoundingClientRect().top < innerHeight / 2;
+    about.classList.toggle('active', !onWork);
+    workTab.classList.toggle('active', onWork);
+  };
+  addEventListener('scroll', setTab, { passive: true });
+  setTab();
+</script>
+
+<style>
+  main { display: flex; height: 100vh; height: 100dvh; }
+  .pane { overflow: auto; scrollbar-width: none; }
+  .left { width: 33.3334%; }
+  .right { flex: 1; min-width: 0; }
+  .progress { position: sticky; top: 0; z-index: 2; height: 3px; }
+  .progress i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--text);
+    transition: width 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .left-content { display: flex; flex-direction: column; gap: 60px; padding: 20px 40px 20px 20px; }
+  #intro { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .portrait { width: 56px; height: 56px; border-radius: 10px; }
+  h1 { font-size: 24px; line-height: 1.1; letter-spacing: -0.05em; }
+  .who p { margin-top: 4px; color: var(--muted); }
+  .lead { font-size: 20px; line-height: 1.3; }
+
+  .block { border-top: 1px solid var(--line); padding-top: 60px; }
+  h2 { margin-bottom: 26px; font-size: 18px; line-height: 1.3; }
+  dl > div { display: flex; gap: 6px; }
+  dl > div + div { margin-top: 6px; }
+  dt { flex: 0 0 28%; font-weight: 700; }
+  dd { flex: 1; }
+
+  .jobs { display: flex; flex-direction: column; gap: 24px; font-size: 14px; color: var(--muted); }
+  .job-title { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-bottom: 6px; }
+  .job-title i { width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
+  h3 { font-size: 16px; font-weight: 400; color: var(--text); }
+  article p { white-space: pre-line; }
+
+  .links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .social { margin-top: 12px; }
+  .bottom { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+  footer .bottom { margin-top: 60px; }
+  .bottom hr { flex: 1; height: 1px; margin: 0; border: 0; background: var(--line); }
+
+  .right-content { display: flex; flex-direction: column; align-items: flex-end; gap: 60px; padding: 17px 20px 20px 0; }
+  .grid { display: flex; gap: 10px; width: 100%; }
+  .column { display: flex; flex: 1; flex-direction: column; gap: 10px; min-width: 0; }
+  .card { position: relative; display: block; overflow: hidden; border-radius: 12px; background: #000; }
+  .card img { height: auto; }
+  .label {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 20%;
+    padding: 32px 16px 12px;
+    background: linear-gradient(rgb(84 84 84 / 0), #000);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .label > span { max-width: 50%; }
+  .label svg { flex: none; width: 24px; height: 24px; }
+
+  .tabs { display: none; }
+
+  /* Large screens with a mouse: muted cards that light up and show their name on hover. */
+  @media (min-width: 1200px) and (hover: hover) {
+    .card img { filter: grayscale(0.5); transition: filter 0.3s ease; }
+    .label { opacity: 0; transition: opacity 0.3s ease; }
+    .card:is(:hover, :focus-visible) img { filter: none; }
+    .card:is(:hover, :focus-visible) .label { opacity: 1; }
+  }
+
+  @media (min-width: 810px) {
+    .phone-only { display: none; }
+  }
+
+  @media (max-width: 1199.98px) {
+    .left { width: 40%; }
+    .grid { flex-direction: column; }
+    .column { display: contents; }
+  }
+
+  @media (max-width: 809.98px) {
+    main { display: block; height: auto; }
+    .pane { width: auto; overflow: visible; }
+    .progress, .wide-only { display: none; }
+    .left-content { gap: 50px; padding: 80px 20px 20px; }
+    #intro { scroll-margin-top: 80px; }
+    h1 { font-size: 22px; }
+    .who p { font-size: 15px; }
+    .lead { font-size: 18px; }
+    h2 { font-size: 17px; }
+    dd, h3, .links { font-size: 15px; }
+    .jobs { font-size: 13px; }
+    .right-content { padding: 77px 20px 60px; }
+    .label { font-size: 17px; }
+    .phone-only { justify-content: space-between; padding: 0 16px 32px; font-size: 13px; }
+
+    .tabs {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      z-index: 3;
+      display: flex;
+      padding: 3px;
+      border-radius: 30px;
+      background: color-mix(in srgb, var(--line) 40%, transparent);
+      backdrop-filter: blur(5px);
+      transform: translateX(-50%);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    .tabs a { padding: 8px 20px; border-radius: 30px; color: color-mix(in srgb, var(--text) 65%, transparent); transition: background 0.3s ease; }
+    .tabs a.active { background: var(--bg); color: var(--text); }
+  }
+</style>

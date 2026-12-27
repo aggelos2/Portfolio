@@ -1,0 +1,49 @@
+---
+import Project from '../layouts/Project.astro';
+import Shot from '../components/Shot.astro';
+import banner from '../assets/images/settings-banner.png';
+import menu from '../assets/images/settings-menu.png';
+import sections from '../assets/images/settings-sections.png';
+import invitations from '../assets/images/settings-invitations.png';
+import preferences from '../assets/images/settings-preferences.png';
+---
+<Project>
+  <div class="project-intro">
+    <h1>One home for everything personal</h1>
+    <div>
+      <h2>The problem</h2>
+      <p>Personal settings lived in three separate tabs: Profile, Invitations, and Security. To change a name, accept an invite, or update security, you had to know which tab held what and click between them.</p>
+      <h2>The solution</h2>
+      <p>I merged the three tabs into one Profile page. Everything personal now sits on a single page, split into clear sections you can scan at a glance.</p>
+    </div>
+  </div>
+  <div class="shots">
+    <Shot src={banner} alt="The merged Profile page" eager />
+  </div>
+
+  <section class="step" id="name-opacity">
+    <div class="step-text">
+      <h2 class="step-title">Three tabs, now one</h2>
+      <p>The old account menu listed Profile, Invitations, and Security as separate tabs, so related settings sat a click apart for no clear reason. The new menu keeps a single Profile entry and moves everything else inside it.</p>
+    </div>
+    <Shot src={menu} alt="The old and new account menus" />
+  </section>
+
+  <section class="step">
+    <div class="step-text">
+      <h2 class="step-title">Grouped so a long page stays easy to scan</h2>
+      <p>One page can get long, so I split it into labeled sections: Personal Settings, Invitations, Preferences, and Notifications. Each group sits in its own card, so the page reads as a short list of topics instead of a wall of fields.</p>
+    </div>
+    <Shot src={sections} alt="The Profile page split into labeled sections" />
+  </section>
+
+  <section class="step closing" style="--text-width:71%">
+    <div class="step-text">
+      <p>In Invitations you can accept or decline an invite where you see it, or copy your email to share so someone can invite you to their account. In Preferences I added a light and dark switch dropdown because we added it as a new feature.</p>
+    </div>
+    <div class="pair">
+      <Shot half src={invitations} alt="The Invitations section" />
+      <Shot half src={preferences} alt="The Preferences section" />
+    </div>
+  </section>
+</Project>

@@ -1,0 +1,51 @@
+---
+import Project from '../layouts/Project.astro';
+import Shot from '../components/Shot.astro';
+import hero from '../assets/images/agent-hero.png';
+import banner from '../assets/images/agent-banner.png';
+import details from '../assets/images/agent-details.png';
+import context from '../assets/images/agent-context.png';
+import variables from '../assets/images/agent-variables.png';
+import bundles from '../assets/images/agent-bundles.png';
+---
+<Project>
+  <div class="project-intro even">
+    <h1>A playground for testing and fixing AI agents</h1>
+    <div>
+      <h2>The problem</h2>
+      <p>An AI agent is a black box. When a reply is wrong, nothing tells you why. It could be the intent, the knowledge base, a missing variable, or a guideline. To find out, you had to leave the test and guess.</p>
+      <h2>The solution</h2>
+      <p>The panel makes the agent's reasoning easy to read. You can turn parts of the agent on and off to see what changed, and the fix sits one step away. Testing becomes a quick loop instead of a dead end.</p>
+    </div>
+  </div>
+  <div class="shots tight">
+    <Shot class="wide-only agent-hero" src={hero} alt="The AI agent testing panel" eager />
+    <Shot src={banner} alt="Testing panel overview" />
+  </div>
+
+  <section class="step" id="name-opacity" style="--text-width:76%">
+    <div class="step-text">
+      <h2 class="step-title">The why next to the what</h2>
+      <p>The Details tab shows each step the agent took. You can see what it rephrased, which intents it looked at, which knowledge base it used, and which content it pulled in. Every step has an Amend link, so a tester can go from finding the cause to fixing it.</p>
+    </div>
+    <Shot src={details} alt="The Details tab listing each step the agent took" />
+  </section>
+
+  <section class="step" style="--title-width:70%;--text-width:76%">
+    <div class="step-text">
+      <h2 class="step-title">Change one thing at a time</h2>
+      <p>The Context tab lets a tester turn the agent's knowledge and each guideline on or off. Goal, Custom instructions, and Handling objections each have their own switch. That way a tester can change one thing and see exactly what moved the result.</p>
+    </div>
+    <Shot src={context} alt="The Context tab with a switch for each guideline" />
+  </section>
+
+  <section class="step closing" style="--text-width:71%">
+    <div class="step-text">
+      <p>Context variables get the small touches that make repeat testing easy. You can lock a variable so it stays put while you change the others. You can expand a value into a full field for long IDs or JSON. You can pick from a list of known variables instead of typing. For setups you use often, a bundle brings in a whole saved set at once</p>
+    </div>
+    <div class="pair">
+      <Shot half src={variables} alt="Context variables in the testing panel" />
+      <Shot half src={bundles} alt="Choosing saved context variables" />
+    </div>
+  </section>
+</Project>

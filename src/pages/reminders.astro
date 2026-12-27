@@ -1,0 +1,51 @@
+---
+import Project from '../layouts/Project.astro';
+import Shot from '../components/Shot.astro';
+import hero from '../assets/images/reminders-hero.png';
+import banner from '../assets/images/reminders-banner.png';
+import choices from '../assets/images/reminders-two-choices.png';
+import another from '../assets/images/reminders-add-another.png';
+import two from '../assets/images/reminders-two-set.png';
+import three from '../assets/images/reminders-three-set.png';
+---
+<Project>
+  <div class="project-intro">
+    <h1>Reminders that can't break the rules</h1>
+    <div>
+      <h2>The problem</h2>
+      <p>Campaigns needed a way to follow up. If someone reads a message but doesn't reply, the agent should send a reminder after a chosen time. The catch is compliance: you can send at most three reminders in a week, so the design had to keep people inside that limit.</p>
+      <h2>The solution</h2>
+      <p>I built reminder setup into the agent's settings. You pick how long to wait and which message to trigger, and you can stack up to three. Once you hit the limit, the option to add another disappears, so the rule is impossible to break.</p>
+    </div>
+  </div>
+  <div class="shots">
+    <Shot class="wide-only reminders-hero" src={hero} alt="Reminder message settings" eager />
+    <Shot src={banner} alt="Reminder setup overview" />
+  </div>
+
+  <section class="step" id="name-opacity" style="--text-width:56%">
+    <div class="step-text">
+      <h2 class="step-title">Two choices make a reminder</h2>
+      <p>Each reminder is two decisions: how long to wait after the last message, and which message to send. You pick a delay from ten seconds up to a day, then choose the node that gets triggered.</p>
+    </div>
+    <Shot src={choices} alt="Choosing a reminder's delay and message" />
+  </section>
+
+  <section class="step" style="--text-width:56%">
+    <div class="step-text">
+      <h2 class="step-title">Add another for a longer nudge</h2>
+      <p>One reminder is rarely enough, so you can add another and set a longer delay. A plain line under each row spells out what will happen, and small preview and delete controls sit on every row.</p>
+    </div>
+    <Shot src={another} alt="A second reminder with a longer delay" />
+  </section>
+
+  <section class="step closing">
+    <div class="step-text">
+      <p>Compliance caps reminders at three in a week. Rather than letting someone add a fourth and blocking it with an error, the Add another button simply disappears once the third reminder is set. Two reminders still show the button; the third removes it, so the limit lives in the layout with nothing to get wrong.</p>
+    </div>
+    <div class="pair">
+      <Shot half src={two} alt="Two reminders set, with the Add another button" />
+      <Shot half src={three} alt="Three reminders set, without the Add another button" />
+    </div>
+  </section>
+</Project>
