@@ -6,8 +6,7 @@ import expired from '../assets/images/card-expired.png';
 import settings from '../assets/images/card-personal-settings.png';
 
 export const contact = {
-  // Fill in to show the email link. While it is empty, the link is left out.
-  email: '',
+  email: 'aggeloswd@gmail.com',
   phone: '+30 698 004 7151',
   linkedin: 'https://www.linkedin.com/in/aggelos-platikostas-155719197/',
 };
@@ -43,7 +42,7 @@ system.`,
     role: 'UI Designer',
     company: 'e-food',
     dates: 'Mar 2024 – July 2026',
-    text: `● Part of a 40+ person marketing team at Greece &  largest food-delivery company.
+    text: `● Part of a 40+ person marketing team at Greece's largest food-delivery company.
 ● Designed newsletters, social campaigns, and in-app UI assets, moving from a full-time role into an ongoing freelance one
 from September 2024 until this month`,
   },
