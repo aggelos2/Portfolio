@@ -6,3 +6,5 @@ Astro site for aggelos-platikostas.gr.
 - Home page text, contact details and project cards: `src/data/home.ts`
 - Project pages: `src/pages/`
 - Images: `src/assets/images/`
+- Interactive demos on `/reminders` and `/test-ai-agent`: `src/demos/`
+- Hosting: Cloudflare Workers, set up in `wrangler.jsonc`. Build with `npm run build`, deploy with `npx wrangler deploy`.

@@ -1,0 +1,39 @@
+<div class="stage">
+  <div class="shell" id="shell">
+    <section class="left" aria-label="Test conversation">
+      <header class="chat-header">
+        <h1 id="agentName"></h1>
+        <div class="hdr-actions">
+          <button class="icon-btn" id="openPanel" data-action="open-panel" title="Show details" aria-label="Show details" hidden><svg class="ic" data-i="panel-right-open"></svg></button>
+          <button class="icon-btn" data-action="reset" title="Restart conversation" aria-label="Restart conversation"><svg class="ic" data-i="rotate-ccw"></svg></button>
+        </div>
+      </header>
+      <div class="log" id="log"></div>
+      <div class="chips" id="chips"></div>
+      <div class="composer">
+        <div class="chat-bar">
+          <textarea id="input" rows="1" placeholder="Write a message…" aria-label="Message"></textarea>
+          <div class="bar-actions">
+            <div class="opts">
+              <button data-action="attach" title="Attach file" aria-label="Attach file"><svg class="ic" data-i="paperclip"></svg></button>
+              <button data-action="emoji" title="Emoji" aria-label="Emoji"><svg class="ic" data-i="smile"></svg></button>
+              <button data-action="mic" title="Voice input" aria-label="Voice input"><svg class="ic" data-i="mic"></svg></button>
+            </div>
+            <div id="emojiPop"></div>
+            <button class="send" id="send" data-action="send">Send <svg class="ic" data-i="arrow-up"></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="right" id="right" aria-label="Message details">
+      <header class="right-header">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <button class="icon-btn close" data-action="close-panel" title="Close" aria-label="Close details"><svg class="ic" data-i="x"></svg></button>
+      </header>
+      <div class="panel" id="panel" role="tabpanel"></div>
+    </section>
+    <div class="gtip" id="gtip" role="status" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<input type="file" id="csvInput" accept=".csv,text/csv" hidden>

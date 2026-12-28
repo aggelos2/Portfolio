@@ -1,0 +1,68 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+// A working demo on top of a background picture. The demo runs in a shadow root
+// so its styles and the page's never mix. The code for each is in src/demos.
+interface Props { name: 'reminders' | 'agent'; label: string; background: ImageMetadata }
+const { name, label, background } = Astro.props;
+const image = await getImage({ src: background, format: 'webp', quality: 90 });
+---
+<div class:list={['demo', name]} style={`--background:url("${image.src}")`}>
+  <demo-panel data-name={name} role="group" aria-label={label}></demo-panel>
+</div>
+
+<script>
+  import setupReminders from '../demos/reminders/setup.js';
+  import remindersStyle from '../demos/reminders/style.css?raw';
+  import remindersMarkup from '../demos/reminders/markup.html?raw';
+  import setupAgent from '../demos/agent/setup.js';
+  import agentStyle from '../demos/agent/style.css?raw';
+  import agentMarkup from '../demos/agent/markup.html?raw';
+
+  const demos = {
+    reminders: {
+      style: remindersStyle,
+      markup: remindersMarkup,
+      setup: setupReminders,
+      options: { prefill: false, maxReminders: 3 },
+    },
+    agent: {
+      style: agentStyle,
+      markup: agentMarkup,
+      setup: setupAgent,
+      options: { showGuide: true, seedConversation: false, agentName: '💰 Debt Collection Agent' },
+    },
+  };
+
+  customElements.define('demo-panel', class extends HTMLElement {
+    connectedCallback() {
+      if (this.shadowRoot) return;
+      const demo = demos[this.dataset.name as keyof typeof demos];
+      const root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = `<style>${demo.style}</style><div class="wrap" data-theme="light">${demo.markup}</div>`;
+      demo.setup(root, demo.options);
+    }
+  });
+</script>
+
+<style>
+  .demo { display: flex; align-items: center; justify-content: center; padding: 64px; border-radius: 32px; background: var(--background) center / cover; }
+  demo-panel { display: block; width: 100%; }
+  .reminders { position: relative; z-index: 1; min-height: 600px; }
+  .reminders demo-panel { max-width: 486px; min-height: 122px; }
+  .agent demo-panel { height: 680px; overflow: hidden; }
+
+  @media (max-width: 1199.98px) {
+    .demo { padding: 32px; }
+    .agent demo-panel { height: auto; min-height: 520px; }
+  }
+  /* Side by side but not full size: keep the height, so the chat scrolls inside. */
+  @media (min-width: 997px) and (max-width: 1199.98px) {
+    .agent demo-panel { height: 520px; }
+  }
+  @media (max-width: 809.98px) {
+    .demo { min-height: 0; padding: 0; border-radius: 0; background: none; }
+    .reminders { order: 2; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Project from '../layouts/Project.astro';
+import Demo from '../components/Demo.astro';
 import Shot from '../components/Shot.astro';
 import hero from '../assets/images/reminders-hero.png';
 import banner from '../assets/images/reminders-banner.png';
@@ -19,7 +20,7 @@ import three from '../assets/images/reminders-three-set.png';
     </div>
   </div>
   <div class="shots">
-    <Shot class="wide-only reminders-hero" src={hero} alt="Reminder message settings" eager />
+    <Demo name="reminders" label="Try the reminder message settings" background={hero} />
     <Shot src={banner} alt="Reminder setup overview" />
   </div>
 

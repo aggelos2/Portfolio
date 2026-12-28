@@ -1,5 +1,6 @@
 ---
 import Project from '../layouts/Project.astro';
+import Demo from '../components/Demo.astro';
 import Shot from '../components/Shot.astro';
 import hero from '../assets/images/agent-hero.png';
 import banner from '../assets/images/agent-banner.png';
@@ -19,7 +20,7 @@ import bundles from '../assets/images/agent-bundles.png';
     </div>
   </div>
   <div class="shots tight">
-    <Shot class="wide-only agent-hero" src={hero} alt="The AI agent testing panel" eager />
+    <Demo name="agent" label="Try the AI agent testing panel" background={hero} />
     <Shot src={banner} alt="Testing panel overview" />
   </div>
 
